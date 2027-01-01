@@ -109,7 +109,7 @@ export default function StoryDetailsClient() {
 
   function removeStory() {
     toast.success("Історія видаляється...", { duration: 1200 });
-    deleteStoryMutation.mutate();
+    deleteStoryMutation.mutate(storyId);
     return;
   }
 
