@@ -63,7 +63,7 @@ export default function RegistrationForm({ onSubmit }: RegistrationFormProps) {
         {({errors, touched, isSubmitting }) => (
           <Form className={css.form}>
             <div className={css.formGroup}>
-              <label htmlFor="name">Ім'я та прізвище*</label>
+              <label htmlFor="name">Ім&apos;я та прізвище*</label>
               <Field id="name" name="name" type="text" placeholder="Ваше імʼя та прізвище"
                 className={`${css.input} ${
                   errors.name && touched.name ? css.inputError : ''
