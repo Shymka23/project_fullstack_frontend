@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { nextServer } from '../api';
-import type { AxiosResponse } from "axios";
+import { isAxiosError, type AxiosResponse } from "axios";
 import type { Story } from '@/types/story';
 import {Category} from "@/types/category";
 
@@ -58,12 +58,12 @@ export const getServerStory = async (storyId: string): Promise<Story> => {
     }
 
     return res.data.data;
-  } catch (error: any) {
-    if (error.response?.status === 404) {
+  } catch (error: unknown) {
+    if (isAxiosError(error) && error.response?.status === 404) {
       notFound();
     }
 
-    if (error.response?.status === 400) {
+    if (isAxiosError(error) && error.response?.status === 400) {
       throw new BadRequestError('Невірний ID історії');
     }
 
